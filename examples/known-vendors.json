@@ -1,0 +1,14 @@
+{
+  "vendors": [
+    {
+      "vendorName": "Musterbau Präzisionstechnik GmbH",
+      "vatId": "DE123456789",
+      "allowedIbans": ["DE89370400440532013000"]
+    },
+    {
+      "vendorName": "Rheinland Industrie Komponenten GmbH",
+      "vatId": "DE987654321",
+      "allowedIbans": ["DE12500105170648489890"]
+    }
+  ]
+}

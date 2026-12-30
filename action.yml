@@ -1,0 +1,50 @@
+name: "Kreditoren-Gate — Incoming E-Rechnung & IBAN Fraud Firewall"
+description: "Zero-egress UBL 2.1 & CII XRechnung/ZUGFeRD incoming invoice validator + ISO 13616 IBAN-swap CEO fraud detector + DATEV CWE-1236 CSV."
+author: "Liebreich Software"
+branding:
+  icon: "shield"
+  color: "red"
+inputs:
+  input-path:
+    description: "Path to an incoming XML invoice file or directory of UBL/CII XML invoices inside workspace."
+    required: true
+  vendors-file:
+    description: "Optional path to known-vendors.json IBAN allowlist inside workspace for CFO_IBAN_FRAUD_ALERT detection."
+    required: false
+    default: ""
+  output-dir:
+    description: "Output directory inside workspace for kreditoren-audit-ledger.json, CWE-1236 kreditoren-datev-export.csv, and Markdown summary."
+    required: false
+    default: "kreditoren-gate-audit"
+  fail-on-error:
+    description: "Exit code 1 when any invoice fails EN 16931 core checks, integer-cent math, ISO 13616 IBAN Mod-97, or CFO_IBAN_FRAUD_ALERT."
+    required: false
+    default: "true"
+  fail-on-unknown-vendor:
+    description: "Exit code 1 if an invoice comes from a vendor not listed in vendors-file."
+    required: false
+    default: "false"
+  write-summary:
+    description: "Append incoming invoice firewall table, IBAN fraud alerts, and SHA-256 ledger digest to $GITHUB_STEP_SUMMARY."
+    required: false
+    default: "true"
+outputs:
+  status:
+    description: "'PASS' if all incoming invoices pass without errors or IBAN fraud alerts, else 'FAIL'."
+  files-checked:
+    description: "Total incoming XML invoices audited."
+  passed-count:
+    description: "Number of accepted incoming invoices."
+  failed-count:
+    description: "Number of rejected incoming invoices."
+  fraud-alerts-count:
+    description: "Number of CFO_IBAN_FRAUD_ALERT detections (silent vendor IBAN swaps)."
+  ledger-sha256:
+    description: "64-hex SHA-256 integrity digest of the audit ledger."
+  json-ledger-path:
+    description: "Path to generated kreditoren-audit-ledger.json."
+  datev-csv-path:
+    description: "Path to generated CWE-1236-safe DATEV CSV (kreditoren-datev-export.csv)."
+runs:
+  using: "node20"
+  main: "src/index.js"

@@ -1,0 +1,34 @@
+{
+  "name": "kreditoren-gate-cli",
+  "version": "1.0.0",
+  "description": "Zero-egress German 2027 Incoming E-Rechnung (UBL 2.1 & CII D16B) Validator & IBAN-Swap CEO-Fraud Firewall CLI + GitHub Action — ISO 13616 Mod-97 IBAN, exact integer-cent EN 16931 math, DATEV CWE-1236 CSV, SHA-256 audit ledger, 0 deps.",
+  "main": "src/index.js",
+  "bin": {
+    "kreditoren-gate": "./src/cli.js"
+  },
+  "scripts": {
+    "test": "node --test tests/kreditoren_gate.test.mjs"
+  },
+  "keywords": [
+    "kreditoren-gate",
+    "xrechnung",
+    "zugferd",
+    "en16931",
+    "e-rechnung-2027",
+    "iban-fraud",
+    "ceo-fraud",
+    "datev",
+    "github-action",
+    "zero-egress"
+  ],
+  "author": "Liebreich Software <support@liebreichsoftware.com>",
+  "license": "Apache-2.0",
+  "homepage": "https://liebreichsoftware.com/de/kreditoren-gate/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Liebreich-Software/kreditoren-gate-cli.git"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
