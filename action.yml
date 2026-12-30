@@ -1,5 +1,5 @@
 name: "Kreditoren-Gate — Incoming E-Rechnung & IBAN Fraud Firewall"
-description: "Zero-egress UBL 2.1 & CII XRechnung/ZUGFeRD incoming invoice validator + ISO 13616 IBAN-swap CEO fraud detector + DATEV CWE-1236 CSV."
+description: "Zero-egress incoming UBL/CII XRechnung/ZUGFeRD validator, ISO 13616 IBAN-swap fraud firewall & DATEV CSV."
 author: "Liebreich Software"
 branding:
   icon: "shield"
