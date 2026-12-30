@@ -110,7 +110,7 @@ node src/cli.js \
 | **ZUGFeRD-Brücke v1.0.0 (Offline Desktop/ERP Bridge)** | Local Windows/Linux batch generator converting ERP CSV/PDF into KoSIT-verified ZUGFeRD 2.3 / XRechnung 3.0.2 (`0` Cloud upload) | **290 €** (Einzelplatz) · **790 €** (Kanzlei/ERP) | [liebreichsoftware.com/de/zugferd-bruecke/](https://liebreichsoftware.com/de/zugferd-bruecke/) |
 | **25er-Batch KoSIT v1.6.3 + Auto-Repair** | RAM-only online KoSIT v1.6.3 validation + deterministic Auto-Repair for up to 25 invoices with Ed25519 proof (100% credited toward 48h fix) | **19 €** one-time | [25er-Batch Checkout](https://liebreichsoftware.com/tools/de/audit-beauftragen/?paket=erechnung-batch25-19) |
 | **48h ERP E-Rechnung Export Fix Pack** | Hands-on technical fix of your ERP XML/ZUGFeRD export until `0` KoSIT errors | **390 €** one-time | [liebreichsoftware.com/de/e-rechnung-48h-fix/](https://liebreichsoftware.com/de/e-rechnung-48h-fix/) |
-| **EU Compliance-as-Code 2027 Starter Template** | Copy-paste GitHub template combining all 8 zero-egress EU 2027 Actions (XRechnung, Kreditoren-Gate, CBAM, Pay Transparency, Battery Passport, CRA Art. 14, NIS2 § 32 BSIG, SBOM) | **Free (Apache-2.0)** | [eu-compliance-as-code-2027-starter](https://github.com/Liebreich-Software/eu-compliance-as-code-2027-starter) |
+| **EU Compliance-as-Code 2027 Starter Template** | Copy-paste GitHub template combining all 9 zero-egress EU 2027 Actions (XRechnung, Kreditoren-Gate, CBAM, Pay Transparency, Battery Passport, CRA Art. 14, NIS2 § 32 BSIG, BFSG WCAG 2.2 AA, SBOM) | **Free (Apache-2.0)** | [eu-compliance-as-code-2027-starter](https://github.com/Liebreich-Software/eu-compliance-as-code-2027-starter) |
 
 ---
 
