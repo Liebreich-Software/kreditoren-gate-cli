@@ -46,14 +46,22 @@ jobs:
           output-dir: kreditoren-clean-audit
           fail-on-error: "true"
       - name: Verify PASS outputs & artifacts
+        env:
+          OUT_STATUS: ${{ steps.clean_gate.outputs.status }}
+          OUT_CHECKED: ${{ steps.clean_gate.outputs.files-checked }}
+          OUT_PASSED: ${{ steps.clean_gate.outputs.passed-count }}
+          OUT_FAILED: ${{ steps.clean_gate.outputs.failed-count }}
+          OUT_ALERTS: ${{ steps.clean_gate.outputs.fraud-alerts-count }}
+          OUT_LEDGER: ${{ steps.clean_gate.outputs.json-ledger-path }}
+          OUT_CSV: ${{ steps.clean_gate.outputs.datev-csv-path }}
         run: |
-          test "${{ steps.clean_gate.outputs.status }}" = "PASS"
-          test "${{ steps.clean_gate.outputs.files-checked }}" = "2"
-          test "${{ steps.clean_gate.outputs.passed-count }}" = "2"
-          test "${{ steps.clean_gate.outputs.failed-count }}" = "0"
-          test "${{ steps.clean_gate.outputs.fraud-alerts-count }}" = "0"
-          test -f "${{ steps.clean_gate.outputs.json-ledger-path }}"
-          test -f "${{ steps.clean_gate.outputs.datev-csv-path }}"
+          test "${OUT_STATUS}" = "PASS"
+          test "${OUT_CHECKED}" = "2"
+          test "${OUT_PASSED}" = "2"
+          test "${OUT_FAILED}" = "0"
+          test "${OUT_ALERTS}" = "0"
+          test -f "${OUT_LEDGER}"
+          test -f "${OUT_CSV}"
 
   iban-swap-ceo-fraud-red-gate:
     name: IBAN-Swap CEO-Fraud Red Gate (MUST EXIT 1)
@@ -70,8 +78,13 @@ jobs:
           output-dir: kreditoren-fraud-audit
           fail-on-error: "true"
       - name: Assert RED gate blocked payment (exit 1 + CFO_IBAN_FRAUD_ALERT)
+        env:
+          OUT_OUTCOME: ${{ steps.fraud_gate.outcome }}
+          OUT_STATUS: ${{ steps.fraud_gate.outputs.status }}
+          OUT_ALERTS: ${{ steps.fraud_gate.outputs.fraud-alerts-count }}
+          OUT_LEDGER: ${{ steps.fraud_gate.outputs.json-ledger-path }}
         run: |
-          test "${{ steps.fraud_gate.outcome }}" = "failure"
-          test "${{ steps.fraud_gate.outputs.status }}" = "FAIL"
-          test "${{ steps.fraud_gate.outputs.fraud-alerts-count }}" = "1"
-          grep -q "CFO_IBAN_FRAUD_ALERT" "${{ steps.fraud_gate.outputs.json-ledger-path }}"
+          test "${OUT_OUTCOME}" = "failure"
+          test "${OUT_STATUS}" = "FAIL"
+          test "${OUT_ALERTS}" = "1"
+          grep -q "CFO_IBAN_FRAUD_ALERT" "${OUT_LEDGER}"
